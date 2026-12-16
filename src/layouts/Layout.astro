@@ -40,13 +40,23 @@
         background-size: 100% 100%;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 767px) {
         body {
+            background: #102b46;
+            isolation: isolate;
+        }
+
+        /* A viewport layer keeps the wallpaper independent of document height. */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(38, 38, 34, 0.78), rgba(6, 6, 6, 0.95) 34%, transparent 58%),
-                radial-gradient(ellipse at 50% 48%, rgba(39, 180, 245, 0.38), rgba(39, 180, 245, 0.36) 30%, transparent 62%),
-                linear-gradient(180deg, #030303 0%, #111111 30%, #0d3a4f 58%, #1b7fb0 80%, #27b4f5 100%),
-                #000;
+                radial-gradient(ellipse at 100% 10%, #35556f 0%, transparent 58%),
+                radial-gradient(ellipse at 0% 85%, #216f88 0%, transparent 65%),
+                linear-gradient(155deg, #121d30 0%, #163b56 55%, #183d60 100%);
         }
     }
 </style>

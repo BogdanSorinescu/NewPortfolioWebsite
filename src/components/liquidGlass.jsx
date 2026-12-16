@@ -1,5 +1,4 @@
 import LiquidGlassModule from "liquid-glass-react";
-
 import "./liquidGlass.css";
 
 const LiquidGlass = LiquidGlassModule.default ?? LiquidGlassModule;
@@ -7,20 +6,22 @@ const LiquidGlass = LiquidGlassModule.default ?? LiquidGlassModule;
 export default function LiquidGlassWrapper({
   children,
   className = "intro-glass",
-  style = { position: "fixed", top: "10%", left: "50%" },
-  padding = "16px 32px",
-  cornerRadius = 999,
+  padding = "clamp(20px, 4vw, 48px)",
+  cornerRadius = 36,
 }) {
   return (
-    <LiquidGlass
-      className={className}
-      style={style}
-      padding={padding}
-      cornerRadius={cornerRadius}
-      overLight
-    >
-      <div className="intro-content">{children}</div>
-    </LiquidGlass>
+    <div className={`glass-shell ${className}`}>
+      <LiquidGlass
+        className="liquid-surface"
+        style={{ position: "relative", top: "0", left: "0" }}
+        padding={padding}
+        cornerRadius={cornerRadius}
+        elasticity={0}
+        blurAmount={2}
+        overLight
+      >
+        {children}
+      </LiquidGlass>
+    </div>
   );
 }
-

@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import LiquidGlass from "../components/liquidGlass.jsx";
 import ProjectsGlass from "../components/ProjectsGlass.jsx";
+import { Image } from "astro:assets";
 import ImageOfMe from "../assets/ImageOfMe.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
@@ -12,19 +13,22 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
     <main class="home">
         <div class="hero-content">
             <div>
-                <LiquidGlass client:load>
+                <LiquidGlass client:load padding="20px 28px" cornerRadius={40}>
                     <div class="hero-title-row">
                         <FontAwesomeIcon
                             icon={faMagnifyingGlass}
                             className="hero-search-icon"
                         />
-                        <h1 class="hero-title">Hello, I'm Bogdan Sorinescu!</h1>
+                        <h1 class="hero-title"><span class="hero-greeting">Hello, I'm </span>Bogdan Sorinescu<span class="hero-greeting">!</span></h1>
                     </div>
                 </LiquidGlass>
             </div>
-            <img
+            <Image
                 class="profile-image"
-                src={ImageOfMe.src}
+                src={ImageOfMe}
+                widths={[380, 520, 760]}
+                sizes="(max-width: 1023px) 260px, 38vw"
+                format="webp"
                 alt="Bogdan Sorinescu"
             />
         </div>
@@ -32,8 +36,6 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
             <LiquidGlass
                 client:load
                 className="info-glass-card"
-                style={{ position: "fixed", top: "48%", left: "50%" }}
-                padding="42px 56px"
                 cornerRadius={48}
             >
                 <section class="personal-card">
@@ -48,23 +50,23 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
                     </div>
                     <div class="card-info">
                         <span>Email:</span>
-                        <span>bogdansorinescu@gmail.com</span>
+                        <span><a href="mailto:bogdansorinescu@gmail.com">bogdansorinescu@gmail.com</a></span>
 
                         <span>Location:</span>
                         <span>Växjö, Sweden</span>
 
                         <span>Focus:</span>
-                        <span>Software Developement and Ai Engineering</span>
+                        <span>Software Development and AI Engineering</span>
                     </div>
                 </section>
             </LiquidGlass>
         </div>
         <ProjectsGlass client:load />
         <div class="mediaIcons">
-            <a href="https://github.com/BogdanSorinescu">
+            <a href="https://github.com/BogdanSorinescu" aria-label="GitHub profile">
                 <FontAwesomeIcon icon={faGithub} />
             </a>
-            <a href="https://www.linkedin.com/in/bogdan-sorinescu-6b1613348/">
+            <a href="https://www.linkedin.com/in/bogdan-sorinescu-6b1613348/" aria-label="LinkedIn profile">
                 <FontAwesomeIcon icon={faLinkedinIn} />
             </a>
         </div>
